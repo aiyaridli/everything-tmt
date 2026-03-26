@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everything TMT — India's Tech Law, Explained</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0e0a;
+  --paper: #f6f1e8;
+  --accent: #c84b2f;
+  --accent2: #1a4f6e;
+  --muted: #7a7468;
+  --rule: #d4cec2;
+  --card: #fffdf8;
+  --tag-bg: #e8e2d4;
+  --green: #2d6a4f;
+  --gold: #c9a227;
+  --sidebar-w: 240px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* ─── MASTHEAD ─── */
+.masthead {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--ink);
+  border-bottom: 2px solid #2a2920;
+}
+.masthead-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 2rem;
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem; font-weight: 700;
+  color: var(--paper); letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.logo span { color: #e8b89e; font-style: italic; }
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: #9a9488; text-decoration: none;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--paper); }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--ink);
+  padding: 5rem 2rem 4rem;
+  border-bottom: 1px solid #2a2920;
+}
+.hero-inner { max-width: 860px; margin: 0 auto; }
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1.4rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 2rem; height: 1px; background: var(--accent);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 700; line-height: 1.05;
+  color: var(--paper); letter-spacing: -0.025em;
+  margin-bottom: 1.4rem;
+}
+.hero h1 em { font-style: italic; color: #e8b89e; font-weight: 300; }
+.hero-desc {
+  font-size: 1.05rem; color: #b0aa9f;
+  max-width: 620px; line-height: 1.75; margin-bottom: 2.5rem;
+}
+.hero-stats {
+  display: flex; flex-wrap: wrap; gap: 2.5rem;
+  padding-top: 2rem; border-top: 1px solid #2a2920;
+}
+.stat { }
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--paper);
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: #6a6560; margin-top: 0.2rem;
+}
+
+/* ─── ABOUT STRIP ─── */
+.about-strip {
+  background: #1a1910;
+  padding: 3rem 2rem;
+  border-bottom: 2px solid var(--ink);
+}
+.about-strip-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  align-items: center;
+}
+.about-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--accent); margin-bottom: 1rem;
+}
+.about-strip h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--paper);
+  line-height: 1.2; margin-bottom: 1rem;
+}
+.about-strip p { font-size: 0.88rem; color: #9a9488; line-height: 1.75; }
+.about-strip p + p { margin-top: 0.8rem; }
+.about-strip a { color: #e8b89e; text-decoration: none; border-bottom: 1px solid #8a5a48; }
+.author-card {
+  background: #0f0e0a;
+  border: 1px solid #2a2920;
+  border-radius: 4px; padding: 1.6rem;
+}
+.author-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--paper);
+  margin-bottom: 0.3rem;
+}
+.author-role {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); margin-bottom: 1rem;
+}
+.author-bio { font-size: 0.82rem; color: #9a9488; line-height: 1.7; margin-bottom: 1rem; }
+.author-interests {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem;
+}
+.interest-tag {
+  background: #1a1910; border: 1px solid #2a2920;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; padding: 0.2rem 0.6rem;
+  color: #6a6560; text-transform: uppercase; letter-spacing: 0.08em;
+  border-radius: 2px;
+}
+.author-email {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem; color: #e8b89e;
+  text-decoration: none;
+}
+
+/* ─── MAIN LAYOUT ─── */
+.layout { max-width: 1200px; margin: 0 auto; display: flex; align-items: flex-start; gap: 3rem; padding: 3rem 2rem; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0;
+  position: sticky; top: 4.5rem;
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--rule); }
+.sidebar-section { margin-bottom: 1.8rem; }
+.sidebar-section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.18em;
+  color: var(--accent); margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule);
+}
+.sidebar nav a {
+  display: block; font-size: 0.78rem; color: var(--muted);
+  text-decoration: none; padding: 0.3rem 0;
+  border-left: 2px solid transparent; padding-left: 0.7rem;
+  transition: color 0.12s, border-color 0.12s;
+  line-height: 1.4;
+}
+.sidebar nav a:hover { color: var(--ink); border-left-color: var(--rule); }
+.sidebar nav a.active { color: var(--ink); border-left-color: var(--accent); font-weight: 500; }
+
+/* ─── CONTENT ─── */
+.content { flex: 1; min-width: 0; }
+
+/* ─── ARTICLE ─── */
+.article { margin-bottom: 5rem; }
+.article-header {
+  padding: 2rem 0 1.5rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 2rem;
+}
+.article-kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.18em;
+  color: var(--accent); margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.article-number {
+  background: var(--accent); color: white;
+  width: 20px; height: 20px; border-radius: 2px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; font-weight: 700; flex-shrink: 0;
+}
+.article-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+}
+.article-meta {
+  display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.8rem;
+}
+.article-meta-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* ─── PROSE ─── */
+.prose { font-size: 0.93rem; line-height: 1.75; color: #2a2920; }
+.prose p { margin-bottom: 1rem; }
+.prose h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem; font-weight: 700;
+  margin: 2rem 0 0.7rem; letter-spacing: -0.01em;
+}
+.prose h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); margin: 1.5rem 0 0.5rem;
+}
+.prose strong { font-weight: 500; color: var(--ink); }
+.prose em { font-style: italic; }
+.prose a { color: var(--accent2); text-decoration: none; border-bottom: 1px solid #8ab4cc; }
+.prose ul, .prose ol { padding-left: 1.2rem; margin-bottom: 1rem; }
+.prose li { margin-bottom: 0.3rem; }
+
+/* ─── PLAIN CARD ─── */
+.plain-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent2);
+  padding: 1.1rem 1.3rem; margin: 1.2rem 0;
+  border-radius: 0 4px 4px 0;
+}
+.plain-card-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--accent2); margin-bottom: 0.5rem;
+}
+.plain-card p { font-size: 0.88rem; color: var(--ink); line-height: 1.65; margin: 0; }
+
+/* ─── CASE CARD ─── */
+.case-card {
+  background: #f9f5ed;
+  border: 1px solid var(--rule);
+  padding: 1.2rem 1.4rem; margin: 1.2rem 0; border-radius: 4px;
+}
+.case-card-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--muted); margin-bottom: 0.5rem;
+}
+.case-card h5 {
+  font-family: 'Fraunces', serif;
+  font-size: 0.92rem; font-style: italic; font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.case-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin: 0; }
+
+/* ─── CALLOUT ─── */
+.callout {
+  background: #fff8e7;
+  border: 1px solid #e8d59a; border-left: 3px solid var(--gold);
+  padding: 0.9rem 1.2rem; margin: 1.2rem 0;
+  border-radius: 0 4px 4px 0; font-size: 0.85rem; line-height: 1.65;
+}
+.callout strong { color: #3d3100; }
+
+/* ─── TABLE ─── */
+.tmt-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 1.2rem 0; }
+.tmt-table th {
+  background: var(--ink); color: var(--paper);
+  padding: 0.55rem 0.8rem; text-align: left;
+  font-family: 'DM Mono', monospace; font-size: 0.6rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.tmt-table td { padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.55; }
+.tmt-table tr:hover td { background: #f0ece2; }
+
+/* ─── RULE GRID ─── */
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 0.8rem; margin: 1.2rem 0; }
+.rule-card {
+  background: var(--card); border: 1px solid var(--rule);
+  padding: 1rem 1.1rem; border-radius: 4px;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.rule-card:hover { border-color: var(--ink); transform: translateY(-1px); }
+.rule-card-icon { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.rule-card h4 { font-family: 'Fraunces', serif; font-size: 0.88rem; font-weight: 700; margin-bottom: 0.3rem; }
+.rule-card p { font-size: 0.76rem; color: var(--muted); line-height: 1.55; }
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 2.5rem 0 1.5rem;
+}
+.section-divider-line { flex: 1; height: 1px; background: var(--rule); }
+.section-divider-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--muted); white-space: nowrap;
+}
+
+/* ─── PRINCIPLES GRID ─── */
+.principles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 0.8rem; margin: 1.2rem 0; }
+.principle-card {
+  background: var(--card); border: 1px solid var(--rule);
+  padding: 1rem; border-radius: 4px;
+}
+.principle-num {
+  font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700;
+  color: var(--rule); line-height: 1; margin-bottom: 0.4rem;
+}
+.principle-name {
+  font-size: 0.8rem; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem;
+}
+.principle-desc { font-size: 0.73rem; color: var(--muted); line-height: 1.5; }
+
+/* ─── RIGHTS CARDS ─── */
+.rights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 0.8rem; margin: 1.2rem 0; }
+.right-card {
+  background: var(--card); border: 1px solid var(--rule);
+  padding: 1.1rem; border-radius: 4px;
+}
+.right-card-sec {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); margin-bottom: 0.4rem;
+}
+.right-card h4 { font-family: 'Fraunces', serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+.right-card p { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+
+/* ─── CHECKLIST ─── */
+.checklist { list-style: none; padding: 0; margin: 0.8rem 0; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: 0.82rem; padding: 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-box {
+  width: 14px; height: 14px; border: 1.5px solid var(--rule);
+  border-radius: 2px; flex-shrink: 0; margin-top: 0.15rem;
+}
+
+/* ─── CHECKLIST SECTION ─── */
+.checklist-group { margin-bottom: 1.5rem; }
+.checklist-group-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent2); margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule);
+}
+
+/* ─── TIMELINE ─── */
+.timeline { padding-left: 1.2rem; border-left: 2px solid var(--rule); margin: 1.2rem 0; }
+.timeline-item { position: relative; margin-bottom: 1.1rem; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -1.45rem; top: 0.38rem;
+  width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
+}
+.timeline-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--accent); margin-bottom: 0.15rem;
+}
+.timeline-text { font-size: 0.85rem; color: var(--ink); line-height: 1.55; }
+
+/* ─── DARK BOX ─── */
+.dark-box {
+  background: var(--ink); color: var(--paper);
+  padding: 1.5rem 1.6rem; border-radius: 4px; margin: 1.2rem 0;
+}
+.dark-box .box-title { font-family: 'Fraunces', serif; font-size: 1rem; color: #e8b89e; margin-bottom: 0.6rem; }
+.dark-box p { font-size: 0.83rem; color: #b0aa9f; line-height: 1.7; margin-bottom: 0.6rem; }
+.dark-box ul { list-style: none; padding: 0; }
+.dark-box li { font-size: 0.8rem; color: #9a9488; padding: 0.25rem 0 0.25rem 1.2rem; position: relative; line-height: 1.5; }
+.dark-box li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+/* ─── TAG ROW ─── */
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.8rem 0; }
+.tag {
+  background: var(--tag-bg);
+  font-family: 'DM Mono', monospace; font-size: 0.6rem;
+  padding: 0.2rem 0.55rem; border-radius: 2px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+.tag.red { background: #f9e5df; color: var(--accent); }
+.tag.blue { background: #ddeaf3; color: var(--accent2); }
+.tag.green { background: #d8ede4; color: var(--green); }
+
+/* ─── SCROLL REVEAL ─── */
+.article { opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease, transform 0.35s ease; }
+.article.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink); border-top: 2px solid #2a2920;
+  padding: 3rem 2rem;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem;
+}
+.footer-col-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--accent); margin-bottom: 0.8rem;
+}
+.footer-col p { font-size: 0.8rem; color: #6a6560; line-height: 1.7; }
+.footer-col a { color: #9a9488; font-size: 0.8rem; text-decoration: none; display: block; padding: 0.2rem 0; }
+.footer-col a:hover { color: var(--paper); }
+.footer-bottom {
+  max-width: 1200px; margin: 2rem auto 0;
+  padding-top: 1.5rem; border-top: 1px solid #2a2920;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom p { font-size: 0.72rem; color: #4a4840; font-family: 'DM Mono', monospace; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .sidebar { display: none; }
+  .about-strip-inner { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.2rem; }
+  .masthead-inner { gap: 1rem; }
+  .nav-links { gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="#" class="logo">Everything <span>TMT</span></a>
+    <nav class="nav-links">
+      <a href="#it-act">IT Act</a>
+      <a href="#it-rules">IT Rules</a>
+      <a href="#dpdpa">DPDP Act</a>
+      <a href="#dpdp-rules">DPDP Rules</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">India's TMT Law · Plain English</div>
+    <h1>Everything you need to know about<br><em>Indian Tech Law.</em></h1>
+    <p class="hero-desc">A living, plain-English resource on India's Technology, Media, and Telecommunications legal ecosystem — from the IT Act to the DPDP Act and beyond. Built for students, professionals, and curious minds.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Core Statutes Covered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">CIPP/E</div>
+        <div class="stat-label">Author Certification</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">NLU Odisha</div>
+        <div class="stat-label">Author Institution</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Rigorous</div>
+        <div class="stat-label">But Accessible</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about-strip" id="about">
+  <div class="about-strip-inner">
+    <div>
+      <div class="about-label">About This Guide</div>
+      <h2>Why Everything TMT exists.</h2>
+      <p>In an era where law and technology intersect more frequently than ever, India's regulatory landscape for Technology, Media, and Telecommunications (TMT) is evolving at a breakneck pace. Yet, for students, professionals, researchers, and practitioners, navigating this space often feels fragmented, jargon-heavy, and inaccessible.</p>
+      <p style="margin-top:0.8rem;">Everything TMT was created to address that problem — a one-stop, living resource that demystifies India's tech law ecosystem. From plain-English explainers to case law summaries and regulatory updates, this platform helps you understand, keep up, and think critically about Indian TMT law.</p>
+    </div>
+    <div class="author-card">
+      <div class="author-name">Siddharth Aiyar</div>
+      <div class="author-role">CIPP/E · Final-Year Law Student · NLU Odisha</div>
+      <p class="author-bio">I started reading about technology law out of pure curiosity and quickly realised how complex, fragmented, and constantly evolving the space really is. Over the last few years, I've explored intermediary liability, digital privacy, media regulation, and platform governance. That effort eventually shaped Everything TMT — aimed at breaking down the law in a way that's accessible but still legally rigorous.</p>
+      <p class="author-bio">Outside this project, I'm interested in technology's role in shaping constitutional rights and the future of digital governance.</p>
+      <div class="author-interests">
+        <span class="interest-tag">⚽ Football</span>
+        <span class="interest-tag">🍛 South Indian food</span>
+        <span class="interest-tag">🎸 Green Day</span>
+      </div>
+      <a href="mailto:siddharthaiyar9@gmail.com" class="author-email">siddharthaiyar9@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">IT Act 2000</div>
+      <nav>
+        <a href="#it-act">Overview</a>
+        <a href="#it-act-terms">Key Terms</a>
+        <a href="#it-act-evidence">Electronic Evidence</a>
+        <a href="#it-act-pki">Digital Infrastructure & PKI</a>
+        <a href="#it-act-cyber">Cybersecurity & Privacy</a>
+        <a href="#it-act-offences">Criminal Offences</a>
+        <a href="#it-act-intermediaries">Intermediaries</a>
+        <a href="#it-act-govt">Government Powers</a>
+        <a href="#it-act-machinery">Adjudication & Appeals</a>
+      </nav>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">IT Rules 2021</div>
+      <nav>
+        <a href="#it-rules">Overview & Who It Covers</a>
+        <a href="#it-rules-basic">Basic Rules</a>
+        <a href="#it-rules-grievances">Grievance Systems</a>
+        <a href="#it-rules-ssmi">Big Platforms</a>
+        <a href="#it-rules-deepfakes">AI & Deepfakes (2026)</a>
+        <a href="#it-rules-gaming">Online Gaming</a>
+        <a href="#it-rules-news">News & OTT</a>
+      </nav>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">DPDP Act 2023</div>
+      <nav>
+        <a href="#dpdpa">Overview & Principles</a>
+        <a href="#dpdpa-consent">Consent & Legitimate Use</a>
+        <a href="#dpdpa-fiduciary">Duties of Fiduciaries</a>
+        <a href="#dpdpa-rights">Rights of Data Principals</a>
+        <a href="#dpdpa-transfers">Cross-Border Transfers</a>
+        <a href="#dpdpa-exemptions">Exemptions</a>
+        <a href="#dpdpa-dpbi">Institutional Framework</a>
+      </nav>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">DPDP Rules 2025</div>
+      <nav>
+        <a href="#dpdp-rules">Overview & Timeline</a>
+        <a href="#dpdp-rules-notice">Notices & Consent</a>
+        <a href="#dpdp-rules-breach">Breach Notification</a>
+        <a href="#dpdp-rules-children">Children's Data</a>
+        <a href="#dpdp-rules-sdf">SDF Obligations</a>
+        <a href="#dpdp-rules-checklist">Compliance Checklist</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ════ IT ACT 2000 ════ -->
+    <div class="article" id="it-act">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1</span> Information Technology Act, 2000</div>
+        <h2 class="article-title">India's foundational digital law</h2>
+        <div class="article-meta">
+          <span class="article-meta-item">In force since · 17 Oct 2000</span>
+          <span class="article-meta-item">Major amendment · 2008</span>
+          <span class="article-meta-item">Based on · UNCITRAL Model Law 1996</span>
+        </div>
+      </div>
+      <div class="prose">
+        <p>The Information Technology Act, 2000 ("IT Act") was enacted primarily to recognise the growing influence of digital transactions and provide a legal framework to support them. It provides recognition for electronic records and digital signatures, defines and punishes cybercrimes, establishes Tribunals, and sets standards for Information Technology. It also amended the Indian Penal Code, the Evidence Act, the Banker's Books Evidence Act, and the RBI Act to make them compatible with new technologies.</p>
+        <div class="plain-card">
+          <div class="plain-card-label">Plain English</div>
+          <p>Think of the IT Act as India's original internet law. It answers: Are emails legally valid? Can you sign a contract digitally? What happens if someone hacks your computer? Who is responsible for what users post on platforms?</p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">21 of 2000</span>
+          <span class="tag blue">Amended: 2008</span>
+          <span class="tag">Under MEITY</span>
+          <span class="tag red">DIA pending to replace</span>
+        </div>
+        <p>A major amendment in 2008 introduced a more structured framework for cyber offences, data protection responsibilities for companies, and expanded government powers over digital networks. MEITY has proposed the Digital India Act (DIA) as a replacement, but the IT Act remains the primary statute governing ICTs.</p>
+      </div>
+    </div>
+
+    <!-- IT ACT TERMS -->
+    <div class="article" id="it-act-terms">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1.1</span> IT Act — Key Definitions</div>
+        <h2 class="article-title">Commonly used terms</h2>
+      </div>
+      <div class="prose">
+        <table class="tmt-table">
+          <thead><tr><th>Term</th><th>Section</th><th>Plain meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Computer</strong></td><td>2(1)(i)</td><td>Any device that quickly processes data using electronic, magnetic, or optical signals — including cell phones (<em>Syed Asifuddin</em>).</td></tr>
+            <tr><td><strong>Electronic Record</strong></td><td>2(1)(t)</td><td>Any data, image, or sound stored, sent, or received in electronic form — emails, PDFs, WhatsApp messages.</td></tr>
+            <tr><td><strong>Digital Signature</strong></td><td>2(1)(p), S.3</td><td>A secure method of verifying who created/signed an electronic document, using asymmetric encryption.</td></tr>
+            <tr><td><strong>Intermediary</strong></td><td>2(1)(w)</td><td>Anyone who stores or transmits electronic messages on behalf of others — ISPs, social media, app stores.</td></tr>
+            <tr><td><strong>Safe Harbour</strong></td><td>Section 79</td><td>Legal immunity for intermediaries from liability for user-generated content, conditional on due diligence.</td></tr>
+            <tr><td><strong>SSMI</strong></td><td>Rule 2(v)</td><td>Social media platforms with 5 million+ registered users in India — subject to additional obligations.</td></tr>
+            <tr><td><strong>CERT-In</strong></td><td>Section 70B</td><td>India's national cybersecurity agency — issues advisories, receives breach reports, can give binding directions.</td></tr>
+            <tr><td><strong>CII</strong></td><td>Section 70</td><td>Critical Information Infrastructure — systems whose incapacitation would harm national security or the economy.</td></tr>
+            <tr><td><strong>Adjudicating Officer</strong></td><td>Section 46</td><td>Government-appointed officer who adjudicates IT Act violations — jurisdiction up to ₹5 crore.</td></tr>
+            <tr><td><strong>TDSAT</strong></td><td>Finance Act 2017</td><td>Appellate Tribunal for IT Act and DPDPA cases — appeals lie from Adjudicating Officer decisions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- IT ACT EVIDENCE -->
+    <div class="article" id="it-act-evidence">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1.2</span> IT Act — Part I</div>
+        <h2 class="article-title">Electronic records, signatures, and e-contracts</h2>
+      </div>
+      <div class="prose">
+        <p>Section 4 provides legal recognition to electronic records — placing them on par with paper documents. Admissibility of electronic evidence in court is governed by Sections 65A and 65B of the Indian Evidence Act.</p>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">The Section 65B Certificate</div><div class="section-divider-line"></div></div>
+        <div class="plain-card">
+          <div class="plain-card-label">Plain English</div>
+          <p>Before a WhatsApp message, email, CCTV clip, or any digital record can be used as evidence in court, someone with authority over the device must certify it — confirming where it came from, how it was produced, and that it hasn't been tampered with. This certificate is called a "Section 65B certificate."</p>
+        </div>
+        <div class="case-card">
+          <div class="case-card-label">Landmark Case</div>
+          <h5>Anvar P.V. v. P.K. Basheer (2014) 10 SCC 473</h5>
+          <p>CDs submitted as election evidence without a Section 65B certificate were held inadmissible. Since electronic records are more susceptible to tampering, safeguards are necessary. This judgment established the mandatory certificate requirement — later refined by <em>Arjun Panditrao Khotkar</em>, which allowed relaxation if the original device is held by a third party.</p>
+        </div>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">E-Contracts</div><div class="section-divider-line"></div></div>
+        <p>Section 10A confirms that contracts formed electronically are valid and enforceable. Courts have recognised three types of standard-form e-contracts:</p>
+        <div class="rule-grid">
+          <div class="rule-card">
+            <div class="rule-card-icon">🖱️</div>
+            <h4>Click-Wrap</h4>
+            <p>User clicks "I Agree." Courts generally uphold these — positive action shows consent. (<em>Amazon Seller Services v. Rajan Arora</em>, 2021)</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-icon">🌐</div>
+            <h4>Browse-Wrap</h4>
+            <p>Terms assumed by website use, linked at the bottom. Courts are more cautious — requires clear notice and awareness.</p>
+          </div>
+          <div class="rule-card">
+            <div class="rule-card-icon">📦</div>
+            <h4>Shrink-Wrap</h4>
+            <p>Accepted by opening/installing software. Valid if user had reasonable notice and opportunity to reject.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IT ACT PKI -->
+    <div class="article" id="it-act-pki">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1.3</span> IT Act — Part II</div>
+        <h2 class="article-title">Digital infrastructure: PKI and Certifying Authorities</h2>
+      </div>
+      <div class="prose">
+        <p>The authenticity of electronic records is verified through digital signatures, which operate within India's Public Key Infrastructure (PKI). The Controller of Certifying Authorities (CCA) sits at the apex, with licensed Certifying Authorities (CAs) issuing Digital Signature Certificates (DSCs) to subscribers.</p>
+        <div class="plain-card">
+          <div class="plain-card-label">Plain English: How the Chain of Trust Works</div>
+          <p>The RCAI (Root Certifying Authority of India) certifies CAs. CAs certify individuals (subscribers). Each certificate uses a hash of the certificate contents, signed with the issuer's private key. Anyone can verify it using the issuer's public key. If hashes match, the certificate is genuine.</p>
+        </div>
+        <p>A CA can <strong>suspend</strong> a DSC if the subscriber requests it or if public interest requires it (suspension beyond 15 days requires a hearing). A CA can <strong>revoke</strong> a DSC if the subscriber requests it, is deceased, is a dissolved company, or if the certificate contains false information or the CA's private key was compromised.</p>
+      </div>
+    </div>
+
+    <!-- IT ACT CYBER -->
+    <div class="article" id="it-act-cyber">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1.4</span> IT Act — Part III</div>
+        <h2 class="article-title">Cybersecurity, privacy standards, and CERT-In</h2>
+      </div>
+      <div class="prose">
+        <p>The IT Act defines "cyber-security" as protecting information, devices, and computer resources from unauthorised access, use, disclosure, disruption, modification, or destruction. The Act uses a three-part mechanism: (1) security standards, (2) civil and criminal penalties, and (3) nodal authorities for breach response.</p>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">SPDI Rules 2011 — Data Protection for Body Corporates</div><div class="section-divider-line"></div></div>
+        <p>Section 43A creates civil liability for body corporates that fail to protect Sensitive Personal Data or Information (SPDI). The SPDI Rules define what counts as SPDI — broadly: financial data, biometric/medical data, and passwords — and set standards for collection, storage, sharing, and security practices.</p>
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">📋</div><h4>On Collection</h4><p>Informed consent required. Data collected only if necessary for lawful purposes. Principal can withdraw at any time.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🗄️</div><h4>On Retention</h4><p>Not beyond what's necessary. Data used only for stated purpose. Right to review and correct data.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🔗</div><h4>On Sharing</h4><p>Prior written consent for third-party sharing. Government agencies can access SPDI without consent for law enforcement — with notice.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🔒</div><h4>Best Practices</h4><p>ISO/IEC 27001 recognised standard. Annual audits required. Compliance subject to Central Government approval for non-ISO frameworks.</p></div>
+        </div>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">CERT-In (Section 70B)</div><div class="section-divider-line"></div></div>
+        <p>CERT-In is India's national cybersecurity agency, established in 2004 and notified under Section 70B in 2009. Its responsibilities include collecting and analysing cyber incident data, issuing alerts and advisories, coordinating response measures, and issuing binding directions to intermediaries and data centres. The 2022 CERT-In Directions notably introduced a 6-hour mandatory breach reporting requirement.</p>
+      </div>
+    </div>
+
+    <!-- IT ACT OFFENCES -->
+    <div class="article" id="it-act-offences">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1.5</span> IT Act — Criminal Offences</div>
+        <h2 class="article-title">Sections 65–67C: cybercrime provisions</h2>
+      </div>
+      <div class="prose">
+        <div class="plain-card">
+          <div class="plain-card-label">Key distinction</div>
+          <p>Section 43 creates strict civil liability for unauthorised computer access causing damage. Sections 65–67C require proof of criminal intent (<em>mens rea</em>) — "fraudulently" or "dishonestly." Both proceedings can run in parallel.</p>
+        </div>
+        <table class="tmt-table">
+          <thead><tr><th>Section</th><th>Offence</th><th>Punishment</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S.65</strong></td><td>Tampering with source code knowingly/intentionally</td><td>Up to 3 years + ₹2 lakh fine</td></tr>
+            <tr><td><strong>S.66</strong></td><td>Computer-related offences done fraudulently or dishonestly (mirrors S.43 acts)</td><td>Up to 3 years + ₹5 lakh fine</td></tr>
+            <tr><td><strong>S.66A</strong></td><td>Sending offensive messages — <strong>STRUCK DOWN</strong> (<em>Shreya Singhal v. UoI</em> 2015)</td><td>Repealed — unconstitutional, vague, chilling effect on speech</td></tr>
+            <tr><td><strong>S.66B</strong></td><td>Dishonest receipt/retention of stolen computer resources</td><td>Up to 3 years + ₹1 lakh fine (bailable)</td></tr>
+            <tr><td><strong>S.66C</strong></td><td>Identity theft — fraudulent use of another's electronic signature, password, or unique identifier</td><td>Up to 3 years + ₹1 lakh fine (bailable)</td></tr>
+            <tr><td><strong>S.66D</strong></td><td>Cheating by personation using a computer resource</td><td>Up to 3 years + ₹1 lakh fine (bailable)</td></tr>
+            <tr><td><strong>S.66E</strong></td><td>Violation of privacy — capturing/publishing private images without consent</td><td>Up to 3 years + ₹2 lakh fine</td></tr>
+            <tr><td><strong>S.66F</strong></td><td>Cyber terrorism — using computers to threaten national security, cause death/destruction, or access restricted government systems</td><td>Life imprisonment</td></tr>
+            <tr><td><strong>S.67</strong></td><td>Publishing obscene material electronically (community standards test)</td><td>First: 3 years + ₹5L; Repeat: 5 years + ₹10L</td></tr>
+            <tr><td><strong>S.67A</strong></td><td>Publishing material depicting explicit sexual acts</td><td>First: 5 years + ₹10L; Repeat: 7 years + ₹10L</td></tr>
+            <tr><td><strong>S.67B</strong></td><td>Child sexual abuse material (CSAM) — creating, sharing, downloading, or promoting</td><td>First: 5 years + ₹10L; Repeat: 7 years + ₹10L</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <strong>Shreya Singhal v. UoI (2015):</strong> The Supreme Court struck down Section 66A as unconstitutional — it criminalised speech for being "annoying" or "offensive" without any link to actual harm, public disorder, or defamation. The Court found the vague, broad language had a chilling effect on free speech, in violation of Article 19(1)(a).
+        </div>
+      </div>
+    </div>
+
+    <!-- IT ACT INTERMEDIARIES -->
+    <div class="article" id="it-act-intermediaries">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1.6</span> IT Act — Part IV</div>
+        <h2 class="article-title">Intermediaries and the Safe Harbour</h2>
+      </div>
+      <div class="prose">
+        <p>Section 79(1) provides that intermediaries are exempt from liability for third-party content they store or transmit — provided they meet the conditions in Sections 79(2) and (3). This is the cornerstone of platform immunity in India.</p>
+        <div class="dark-box">
+          <div class="box-title">How Safe Harbour works</div>
+          <p>An intermediary is protected if it only provides access to a communication system where third-party information is shared, without: initiating the transmission, choosing the receiver, or altering the content. It must also observe due diligence under the Intermediary Rules.</p>
+          <ul>
+            <li>Protection is <strong>lost</strong> if the intermediary aids, abets, or is party to an unlawful act.</li>
+            <li>Protection is <strong>lost</strong> if the intermediary fails to act after receiving actual knowledge of unlawful content.</li>
+            <li>"Actual knowledge" means a court order or government notification — <strong>not</strong> merely a user complaint (<em>Shreya Singhal</em>).</li>
+          </ul>
+        </div>
+        <div class="case-card">
+          <div class="case-card-label">Key Case</div>
+          <h5>Myspace Inc. v. Super Cassettes Ltd. (2017) 236 DLT 478 (DB)</h5>
+          <p>The Delhi High Court held that merely having content-detection systems does not amount to "actual knowledge" removing safe harbour. Liability only arises when the specific conditions of Section 79 are met. Respondent was required to provide a detailed list of infringing works before platform action could be mandated.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- IT ACT GOVT POWERS -->
+    <div class="article" id="it-act-govt">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1.7</span> IT Act — Part V</div>
+        <h2 class="article-title">Government surveillance, blocking, and interception powers</h2>
+      </div>
+      <div class="prose">
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">🔏</div><h4>Section 69 — Interception</h4><p>Government can direct interception, monitoring, or decryption of any information. Requires Secretary-level authorisation, post-facto review, and assistance from intermediaries (refusal = up to 7 years imprisonment).</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🚫</div><h4>Section 69A — Blocking</h4><p>Government can block public access to online content for national security, public order, etc. Governed by Blocking Rules 2009. Each ministry has a Nodal Officer. Inter-Departmental Committee review required. Emergency blocking possible — reviewed within 48 hours.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📡</div><h4>Section 69B — Traffic Monitoring</h4><p>Government can monitor metadata (not content) to enhance cybersecurity. Requires Joint Secretary-level authorisation. Governed by Traffic Data Rules 2009.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🛡️</div><h4>Section 70 — Critical Infrastructure</h4><p>Government can declare computer systems as "Protected Systems." Unauthorised access punishable with up to 10 years imprisonment. NCIIPC is the nodal agency.</p></div>
+        </div>
+        <div class="callout">
+          <strong>Constitutional safeguard — K.S. Puttaswamy v. UoI (2017):</strong> The Supreme Court unanimously upheld the Right to Privacy as a fundamental right under Article 21. Any government restriction must pass a three-part test: (1) procedure established by law, (2) legitimate state objective, and (3) proportionality — the intrusion must be rationally linked and the least restrictive means available.
+        </div>
+        <p>The Blocking Rules 2009 have been criticised for Rule 16's strict confidentiality requirement — citizens are generally unaware of what content is blocked and why. In <em>Twitter v. Union of India (2023)</em>, the Karnataka High Court upheld the government's broad blocking powers and held that entire accounts (not just specific posts) could be blocked under Section 69A, imposing a ₹50 lakh fine on Twitter for non-compliance.</p>
+      </div>
+    </div>
+
+    <!-- IT ACT MACHINERY -->
+    <div class="article" id="it-act-machinery">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">1.8</span> IT Act — Part VI</div>
+        <h2 class="article-title">Adjudication and appeals</h2>
+      </div>
+      <div class="prose">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-label">First instance: Adjudicating Officer (AO)</div>
+            <div class="timeline-text">Appointed by Central Government. Must have IT and legal/judicial experience. Jurisdiction up to ₹5 crore. Cases above ₹5 crore go to a court of competent jurisdiction.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">Appeal within 45 days: TDSAT</div>
+            <div class="timeline-text">Telecom Disputes Settlement and Appellate Tribunal. Not bound by Code of Civil Procedure — follows natural justice. Has civil court powers: summons, evidence, injunctions. Decisions have force of civil court decrees.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">Further appeal within 60 days: High Court</div>
+            <div class="timeline-text">On questions of law or fact. High Court can extend by 60 days for sufficient cause. No injunctions by civil courts in matters within TDSAT's jurisdiction.</div>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Compounding:</strong> Contraventions can be settled by paying a monetary penalty before or after adjudication. A person who commits the same or similar contravention within 3 years cannot compound. Unpaid penalties are recovered as arrears of land revenue.
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ IT RULES 2021 ════ -->
+    <div class="article" id="it-rules">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">2</span> IT Rules 2021</div>
+        <h2 class="article-title">The Intermediary Guidelines and Digital Media Ethics Code</h2>
+        <div class="article-meta">
+          <span class="article-meta-item">Notified · Feb 25, 2021</span>
+          <span class="article-meta-item">Latest amendment · Feb 10, 2026</span>
+          <span class="article-meta-item">Under IT Act s.87</span>
+        </div>
+      </div>
+      <div class="prose">
+        <p>These Rules govern how websites, apps, social media platforms, news websites, streaming services, and online games must behave. They supersede the IT (Intermediaries Guidelines) Rules, 2011 and have been amended multiple times — most recently to address AI-generated content (deepfakes) in February 2026.</p>
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">📱</div><h4>Social Media Platforms</h4><p>Instagram, X, YouTube, WhatsApp — any app enabling user interaction and content creation or sharing.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📰</div><h4>Online News Portals</h4><p>News websites, aggregators, and digital news agencies publishing news and current affairs.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🎬</div><h4>OTT / Streaming Services</h4><p>Netflix, Amazon Prime, Hotstar — platforms offering on-demand audio-visual content.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🎮</div><h4>Online Gaming Platforms</h4><p>Any platform offering online games, especially real-money games like rummy, fantasy sports, or poker.</p></div>
+        </div>
+        <div class="callout"><strong>Not covered:</strong> Print newspapers and their exact digital replicas (e-papers). Individual users who post content — only systematic, business-level publishers are regulated.</div>
+      </div>
+    </div>
+
+    <!-- IT RULES BASIC -->
+    <div class="article" id="it-rules-basic">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">2.1</span> IT Rules — Rule 3</div>
+        <h2 class="article-title">Basic due diligence obligations for all platforms</h2>
+      </div>
+      <div class="prose">
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-label">Publish your policies</div><div class="timeline-text">Rules, regulations, privacy policy, and user agreement must be published on the website/app in English or any Eighth Schedule language the user prefers.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Tell users what's not allowed</div><div class="timeline-text">Users must be clearly told not to post: pornography, child abuse material, content threatening national security, fake news, impersonation, gambling-related content, software viruses, or unverified online games.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Inform users every 3 months</div><div class="timeline-text">Periodic reminders (at least quarterly) that violations can lead to account suspension and legal action under Indian law, including mandatory reporting of certain offences to authorities.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Remove illegal content within 3 hours</div><div class="timeline-text">After a court order or government intimation (reasoned, in writing, from an officer of at least Joint Secretary rank), illegal content must be removed within 3 hours. (Reduced from 36 hours in the 2026 amendment.)</div></div>
+          <div class="timeline-item"><div class="timeline-label">Preserve records for 180 days</div><div class="timeline-text">Removed content and associated data must be preserved for 180 days for law enforcement. User registration data must be kept for 180 days after account cancellation.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Help government agencies within 72 hours</div><div class="timeline-text">When lawfully requested, platforms must provide user data or technical assistance within 72 hours (24 hours for real-money gaming intermediaries).</div></div>
+          <div class="timeline-item"><div class="timeline-label">Report cyber incidents to CERT-In</div><div class="timeline-text">Cybersecurity incidents must be reported per CERT-In rules (Information Technology (CERT-In) Rules, 2013).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IT RULES GRIEVANCES -->
+    <div class="article" id="it-rules-grievances">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">2.2</span> IT Rules — Rule 3(2)</div>
+        <h2 class="article-title">Grievance redressal timelines</h2>
+      </div>
+      <div class="prose">
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">⏱️</div><h4>Acknowledge in 24 hours</h4><p>All complaints must be acknowledged within 24 hours of receipt.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📅</div><h4>Resolve in 7 days</h4><p>General complaints must be resolved within 7 days. (Reduced from 15 days by 2026 amendment.)</p></div>
+          <div class="rule-card"><div class="rule-card-icon">⚡</div><h4>Illegal content: 36 hours</h4><p>Removal requests for content violating Rule 3(1)(b) (excluding sub-clauses (i), (iv), (xi)) must be resolved within 36 hours. (Reduced from 72 hours.)</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🚨</div><h4>Non-consensual intimate images: 2 hours</h4><p>Morphed photos or non-consensual intimate images must be removed within 2 hours of a complaint. (Reduced from 24 hours by 2026 amendment.)</p></div>
+        </div>
+        <p>Users who are unsatisfied with a platform's Grievance Officer decision can appeal to the <strong>Grievance Appellate Committee (GAC)</strong> — a government body — within 30 days. The GAC must resolve appeals within 30 calendar days. Its orders are binding on platforms.</p>
+      </div>
+    </div>
+
+    <!-- IT RULES SSMI -->
+    <div class="article" id="it-rules-ssmi">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">2.3</span> IT Rules — Rule 4</div>
+        <h2 class="article-title">Additional obligations for significant social media intermediaries</h2>
+      </div>
+      <div class="prose">
+        <div class="plain-card">
+          <div class="plain-card-label">Who qualifies?</div>
+          <p>A "Significant Social Media Intermediary" (SSMI) is any social media intermediary with more than 5 million registered users in India. These platforms face significantly enhanced compliance obligations.</p>
+        </div>
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">👔</div><h4>Chief Compliance Officer</h4><p>Senior executive resident in India. Personally liable for compliance failures. No prosecution without opportunity to be heard.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🔗</div><h4>Nodal Contact Person</h4><p>24×7 point of contact for law enforcement — separate from the Compliance Officer.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🧑‍💼</div><h4>Resident Grievance Officer</h4><p>Handles user complaints, publishes periodic compliance reports.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📋</div><h4>Monthly Compliance Report</h4><p>Must publish reports listing complaints received, actions taken, and proactively removed content.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🔍</div><h4>Proactive Content Monitoring</h4><p>Must use automated tools to identify and flag CSAM, terrorism content, and material identical to previously removed content.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">✅</div><h4>Voluntary Account Verification</h4><p>Users can verify accounts using their Indian mobile number and receive a visible verification mark.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🔎</div><h4>First Originator Tracing</h4><p>Messaging platforms must be capable of identifying the first person who sent a viral message — when ordered by court or competent authority for serious offences only.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📍</div><h4>Physical India Address</h4><p>Must publish a physical contact address in India for receiving communications.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IT RULES DEEPFAKES -->
+    <div class="article" id="it-rules-deepfakes">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">2.4</span> IT Rules — Rule 3(3) · New in 2026</div>
+        <h2 class="article-title">AI & deepfakes: synthetically generated information</h2>
+      </div>
+      <div class="prose">
+        <div class="dark-box">
+          <div class="box-title">What is "Synthetically Generated Information"?</div>
+          <p>Any audio, image, video, or other content artificially created or altered using a computer resource, in a way that appears real, authentic, or true and depicts an individual or event in a manner indistinguishable from reality.</p>
+          <ul>
+            <li>Routine editing, noise reduction, colour correction, or compression — <strong>not</strong> covered.</li>
+            <li>Creating PDFs, presentations, or educational materials using AI — <strong>not</strong> covered, as long as no false records are created.</li>
+            <li>AI-generated deep fake videos, voice clones, or manipulated images of real people — <strong>covered</strong>.</li>
+          </ul>
+        </div>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">Obligations for Platforms offering AI content tools (Rule 3(3))</div><div class="section-divider-line"></div></div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-label">Block harmful AI content</div><div class="timeline-text">Use automated tools to prevent creation of CSAM, non-consensual intimate imagery, false documents, and realistic fake portrayals of real people deceiving viewers about their identity, actions, or statements.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Label all other AI content prominently</div><div class="timeline-text">All AI-generated content not in the blocked category must carry a prominent visual label or prefixed audio disclosure identifying it as synthetically generated.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Embed permanent metadata</div><div class="timeline-text">AI content must carry permanent metadata (including a unique identifier) to identify the computer resource used to create it — to the extent technically feasible.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Prohibit label removal</div><div class="timeline-text">Platforms must not allow users to remove labels, metadata, or unique identifiers from AI-generated content.</div></div>
+        </div>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">Additional obligations for SSMIs (Rule 4(1A))</div><div class="section-divider-line"></div></div>
+        <p>Significant Social Media Intermediaries must additionally: (1) require users to <strong>declare</strong> whether uploaded content is AI-generated, (2) use automated tools to <strong>verify</strong> that declaration, and (3) display a <strong>prominent label</strong> on confirmed AI content before publication.</p>
+        <div class="callout">
+          <strong>Consequence of failure:</strong> If a platform knowingly permitted, promoted, or failed to act on harmful AI-generated content, it is deemed to have failed due diligence — losing its Section 79 safe harbour protection.
+        </div>
+      </div>
+    </div>
+
+    <!-- IT RULES GAMING -->
+    <div class="article" id="it-rules-gaming">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">2.5</span> IT Rules — Rules 4A–4C</div>
+        <h2 class="article-title">Online gaming framework</h2>
+      </div>
+      <div class="prose">
+        <p>The 2023 amendments created a specific framework for online games — especially those involving real money. The Ministry can designate <strong>Online Gaming Self-Regulatory Bodies (OGSRBs)</strong> to verify which real-money games are legally "permissible."</p>
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">🃏</div><h4>Permissible Games Only</h4><p>A real-money game is only "permissible" if verified by an OGSRB — meaning it does not involve wagering on outcomes and complies with applicable rules.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🆔</div><h4>KYC Before Deposits</h4><p>Platforms must verify user identity (KYC) before accepting deposits — following RBI-equivalent standards.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🚫</div><h4>No Credit for Gaming</h4><p>Platforms cannot lend money or enable third-party lenders to offer credit for real-money gaming.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🛡️</div><h4>Safeguards Required</h4><p>Must include addiction warnings, session time limits, parental controls, and self-exclusion mechanisms when spending limits are hit.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IT RULES NEWS/OTT -->
+    <div class="article" id="it-rules-news">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">2.6</span> IT Rules — Part III</div>
+        <h2 class="article-title">News & OTT: the Digital Media Ethics Code</h2>
+      </div>
+      <div class="prose">
+        <p>Part III of the Rules regulates publishers of digital news and OTT content under a three-tier complaints system, administered by the Ministry of Information & Broadcasting.</p>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-label">Level 1 — The Platform Itself</div><div class="timeline-text">Must have a Grievance Officer resolving complaints within 15 days. OTT platforms must rate all content (U, U/A 7+, U/A 13+, U/A 16+, A) and show content descriptors before each title. Content rated U/A 13+ or higher must have parental locks. "A" content requires age verification.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Level 2 — Industry Self-Regulatory Body</div><div class="timeline-text">Independent body headed by a retired Supreme Court or High Court judge, or an eminent media professional. Can issue warnings, demand apologies, require content modification. Publishers must be members.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Level 3 — Government (Inter-Departmental Committee)</div><div class="timeline-text">Ministry of Information & Broadcasting operates final oversight. Can issue directions to delete, modify, or block content. Emergency blocking possible — reviewed within 48 hours. Orders require Secretary-level approval.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ DPDP ACT 2023 ════ -->
+    <div class="article" id="dpdpa">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">3</span> Digital Personal Data Protection Act, 2023</div>
+        <h2 class="article-title">India's first comprehensive data protection law</h2>
+        <div class="article-meta">
+          <span class="article-meta-item">Enacted · August 2023</span>
+          <span class="article-meta-item">DPDP Rules notified · November 2025</span>
+          <span class="article-meta-item">Based on · K.S. Puttaswamy v. UoI (2017)</span>
+        </div>
+      </div>
+      <div class="prose">
+        <p>The DPDPA operationalises the Supreme Court's judgment in <em>Justice (retd.) K.S. Puttaswamy v. UoI</em>, which recognised privacy as a fundamental right under Article 21. It sets standards for the collection and processing of digital personal data — distinct from non-digital personal data and non-personal data.</p>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">The 7 Governing Principles (derived from GDPR)</div><div class="section-divider-line"></div></div>
+        <div class="principles-grid">
+          <div class="principle-card"><div class="principle-num">1</div><div class="principle-name">Lawfulness, fairness & transparency</div><div class="principle-desc">Data collected with legal backing, not against the data principal's interest, with the principal knowing what data is being collected and why.</div></div>
+          <div class="principle-card"><div class="principle-num">2</div><div class="principle-name">Purpose limitation</div><div class="principle-desc">Data used only for the purpose it was collected for. Consent is only valid to the extent of the information given to the principal.</div></div>
+          <div class="principle-card"><div class="principle-num">3</div><div class="principle-name">Data minimisation</div><div class="principle-desc">Only the minimum data necessary for the stated purpose may be collected. A courier app need not collect a customer's medical history.</div></div>
+          <div class="principle-card"><div class="principle-num">4</div><div class="principle-name">Accuracy</div><div class="principle-desc">Data processed must be accurate. A medical professional using inaccurate patient data could cause serious harm.</div></div>
+          <div class="principle-card"><div class="principle-num">5</div><div class="principle-name">Storage limitation</div><div class="principle-desc">Retain only what is necessary, and erase data once its purpose has been served.</div></div>
+          <div class="principle-card"><div class="principle-num">6</div><div class="principle-name">Integrity & confidentiality</div><div class="principle-desc">Protect against tampering (integrity) and ensure only authorised persons access the data (confidentiality).</div></div>
+          <div class="principle-card"><div class="principle-num">7</div><div class="principle-name">Accountability</div><div class="principle-desc">The Data Fiduciary is responsible for complying with the DPDPA and must be able to demonstrate that compliance.</div></div>
+        </div>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">Key Terms</div><div class="section-divider-line"></div></div>
+        <table class="tmt-table">
+          <thead><tr><th>Term</th><th>Section</th><th>Plain meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Data Fiduciary</strong></td><td>2(i)</td><td>Entity that decides <em>why and how</em> data is processed. The GDPR calls this a "data controller." The DPDPA uses "fiduciary" to signal they must act in the principal's best interests.</td></tr>
+            <tr><td><strong>Data Principal</strong></td><td>2(j)</td><td>The individual whose personal data is being processed. The GDPR calls them "data subjects." Parents/guardians act as principals for children and persons with disabilities.</td></tr>
+            <tr><td><strong>Data Processor</strong></td><td>2(k)</td><td>Processes data on behalf of the fiduciary — acts as an agent. Cannot decide why or how data is used. Many entities try (often incorrectly) to claim processor status to avoid fiduciary obligations.</td></tr>
+            <tr><td><strong>Personal Data</strong></td><td>2(t)</td><td>Any data from which an individual can be identified — directly or in relation to the data. May include indirect identification.</td></tr>
+            <tr><td><strong>Significant Data Fiduciary (SDF)</strong></td><td>10</td><td>A fiduciary notified by the Central Government as high-risk based on volume, sensitivity, national security risk, AI use, etc. SDFs face enhanced obligations.</td></tr>
+            <tr><td><strong>Consent Manager</strong></td><td>6(7)–(9)</td><td>A registered entity that operates an interoperable platform for managing, reviewing, and withdrawing consent. A novel Indian innovation in data governance.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DPDPA CONSENT -->
+    <div class="article" id="dpdpa-consent">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">3.1</span> DPDPA — Part I</div>
+        <h2 class="article-title">Consent and legitimate use</h2>
+      </div>
+      <div class="prose">
+        <p>Under Section 4, data can only be processed on two lawful bases: (a) <strong>consent</strong> of the data principal, or (b) a <strong>legitimate use</strong> under Section 7. Consent must be: free and informed, competent, specific, unconditional, unambiguous, and revocable at any time. Withdrawal must be as easy as giving consent.</p>
+        <div class="plain-card">
+          <div class="plain-card-label">Legitimate uses (Section 7) — when consent is not required</div>
+          <p>Voluntary provision by the principal · State functions (subsidies, benefits, licences) · Legal/sovereign functions · Compliance with legal obligations · Judicial/quasi-judicial orders · Medical emergencies · Public health measures (epidemics) · Disaster response · Employment-related purposes (anti-espionage, IP protection, etc.)</p>
+        </div>
+        <div class="callout">
+          <strong>India vs GDPR:</strong> The GDPR uses "legitimate interest" as a flexible catch-all ground (Art. 6(1)(f)) requiring a three-part test (purpose, necessity, balancing). DPDPA's "legitimate use" is a closed, statutory list — narrower but more predictable. Given India's data illiteracy and inequality, scholars argue the "legitimate use" clause must be interpreted more strictly than its EU equivalent.
+        </div>
+      </div>
+    </div>
+
+    <!-- DPDPA FIDUCIARY -->
+    <div class="article" id="dpdpa-fiduciary">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">3.2</span> DPDPA — Part II</div>
+        <h2 class="article-title">Duties of data fiduciaries</h2>
+      </div>
+      <div class="prose">
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">⚖️</div><h4>Lawful & Fair Processing (S.4, 5(1))</h4><p>Process data only lawfully. Provide a clear, accessible notice before collection detailing the purpose, rights, and grievance redressal mechanisms.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🎯</div><h4>Purpose Limitation (S.6(1))</h4><p>Collect data only for clear, specific, lawful purposes communicated at collection. An e-commerce site cannot use delivery phone numbers for marketing without fresh consent.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🗓️</div><h4>Storage Limitation (S.8(7))</h4><p>Do not retain data longer than necessary. Automated erasure when purpose is served.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📊</div><h4>Data Minimisation (S.6(1))</h4><p>Collect only the minimum data necessary. A job portal should not require a PAN number if not essential for recruitment.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">✏️</div><h4>Data Accuracy (S.8(3))</h4><p>Take reasonable steps to ensure data is complete, accurate, and up-to-date. Provide mechanisms for correction.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🔐</div><h4>Security Safeguards & Breach Reporting (S.8(5)–(6))</h4><p>Implement reasonable technical/organisational security measures. Report breaches to the affected Data Principal and the DPBI.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📝</div><h4>Accountability (S.8(1))</h4><p>Be able to demonstrate compliance. Maintain logs of consent, processing, and security measures.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📜</div><h4>Processor Contracts</h4><p>When using a Data Processor, ensure processing is under a valid contract, in compliance with the DPDPA, and that the fiduciary retains overall responsibility.</p></div>
+        </div>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">Children's Data (Section 9)</div><div class="section-divider-line"></div></div>
+        <p>A "child" is anyone under 18. Verifiable parental consent is required before processing any children's personal data. Platforms cannot track children's behaviour, conduct behavioural monitoring, or serve targeted advertising to minors. An "age autonomy paradox" exists: 16–17 year-olds may want to control their own data but legally cannot under this provision.</p>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">Significant Data Fiduciaries (Section 10)</div><div class="section-divider-line"></div></div>
+        <p>SDFs face additional obligations: <strong>Data Protection Impact Assessments (DPIAs)</strong> for high-risk processing; <strong>periodic independent data audits</strong>; <strong>appointment of a Data Protection Officer (DPO)</strong> based in India; <strong>detailed record-keeping</strong>; and any additional measures prescribed by the Central Government.</p>
+      </div>
+    </div>
+
+    <!-- DPDPA RIGHTS -->
+    <div class="article" id="dpdpa-rights">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">3.3</span> DPDPA — Part III</div>
+        <h2 class="article-title">Rights and duties of the data principal</h2>
+      </div>
+      <div class="prose">
+        <div class="rights-grid">
+          <div class="right-card"><div class="right-card-sec">Section 11</div><h4>Right to Access</h4><p>Request confirmation of whether your data is being processed, a summary of data held, and who it's been shared with. Note: DPDPA says "summary," which may be narrower than GDPR's requirement for a full copy (<em>Österreichische Datenschutzbehörde</em> case).</p></div>
+          <div class="right-card"><div class="right-card-sec">Section 12</div><h4>Right to Correction & Erasure</h4><p>Correct inaccurate/incomplete data. Demand erasure when purpose is fulfilled or consent withdrawn. Read with India's emerging right to be forgotten jurisprudence (Delhi HC, Kerala HC, Gujarat HC cases).</p></div>
+          <div class="right-card"><div class="right-card-sec">Section 13</div><h4>Right to Grievance Redressal</h4><p>Every fiduciary must have a grievance mechanism. Unresolved complaints can be escalated to the Data Protection Board of India (DPBI).</p></div>
+          <div class="right-card"><div class="right-card-sec">Section 14</div><h4>Right to Nominate</h4><p>Uniquely Indian provision — nominate someone to exercise your rights in the event of death, mental incapacity, or physical infirmity.</p></div>
+          <div class="right-card"><div class="right-card-sec">Section 6</div><h4>Right to Revoke Consent</h4><p>Consent can be withdrawn at any time. Fiduciary and processors must immediately stop processing upon revocation.</p></div>
+          <div class="right-card"><div class="right-card-sec">Section 5</div><h4>Right to be Informed</h4><p>Must receive clear notice before data collection — stating purpose, nature, duration, and grievance contacts.</p></div>
+        </div>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">Duties of the Data Principal (Section 15)</div><div class="section-divider-line"></div></div>
+        <p>Unusually, the DPDPA also imposes duties on data principals — a balance against their rights. Violations attract a civil penalty of up to ₹10,000 (modest compared to ₹250 crore fiduciary penalties).</p>
+        <div class="rule-grid">
+          <div class="rule-card"><h4>No false complaints</h4><p>Complaints to fiduciaries or the DPBI must be genuine and not intended to harass.</p></div>
+          <div class="rule-card"><h4>No impersonation</h4><p>Must not misrepresent identity when exercising rights.</p></div>
+          <div class="rule-card"><h4>No suppression</h4><p>Must truthfully disclose all relevant information in official dealings.</p></div>
+          <div class="rule-card"><h4>Authentic correction requests</h4><p>Correction/erasure requests must be supported by genuine, verifiable information.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DPDPA TRANSFERS -->
+    <div class="article" id="dpdpa-transfers">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">3.4</span> DPDPA — Part IV</div>
+        <h2 class="article-title">Cross-border data transfers: India vs EU</h2>
+      </div>
+      <div class="prose">
+        <div class="plain-card">
+          <div class="plain-card-label">India's approach (Section 16): The Negative List</div>
+          <p>Personal data can flow to any country <em>unless</em> that country is on a restricted "negative list" published by the Central Government. Data flows freely by default — businesses don't need to wait for an adequacy decision. Risk: reactive, not proactive — restrictions come after risks emerge.</p>
+        </div>
+        <div class="plain-card">
+          <div class="plain-card-label">EU's approach (GDPR Article 45): Adequacy Decisions (Positive List)</div>
+          <p>Personal data can only flow to countries where the European Commission has confirmed "adequate" protection. Countries must prove adequacy before data flows begin. Risk: creates legal certainty but can restrict beneficial data flows.</p>
+        </div>
+        <p>Post-<em>Schrems II</em> (2020), even Standard Contractual Clauses (SCCs) are not sufficient in jurisdictions where local law allows intrusive government access — exporters must also perform a Transfer Risk Assessment and add supplementary safeguards.</p>
+        <div class="callout">
+          <strong>Lessons for India:</strong> (1) A hybrid model incorporating baseline risk assessments could prevent exposure to unsafe jurisdictions. (2) Independent oversight — the DPBI could issue transfer advisories. (3) India could encourage contractual clauses (like SCCs) to fill the private law safeguard gap.
+        </div>
+      </div>
+    </div>
+
+    <!-- DPDPA EXEMPTIONS -->
+    <div class="article" id="dpdpa-exemptions">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">3.5</span> DPDPA — Part V</div>
+        <h2 class="article-title">Exemptions under Section 17</h2>
+      </div>
+      <div class="prose">
+        <p>Section 17 exemptions come in two layers. The first set (17(1)) fully exempts processing from most DPDPA obligations but cannot affect data principal rights (Chapter III) or cross-border restrictions (Section 16). The second set (17(2)) involves situations where the Act applies at a general level.</p>
+        <table class="tmt-table">
+          <thead><tr><th>Type</th><th>Exemption</th><th>Conditions</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag blue" style="display:inline-block">17(1)</span></td><td>Enforcing legal rights and functions</td><td>Courts, tribunals, regulatory bodies carrying out judicial/quasi-judicial functions.</td></tr>
+            <tr><td><span class="tag blue" style="display:inline-block">17(1)</span></td><td>Criminal investigation/prosecution</td><td>Law enforcement not obstructed by consent requirements.</td></tr>
+            <tr><td><span class="tag blue" style="display:inline-block">17(1)</span></td><td>Extra-territorial processing</td><td>Data principals not in India, processed in India under foreign contract. (Note: Indian principals abroad remain protected.)</td></tr>
+            <tr><td><span class="tag blue" style="display:inline-block">17(1)</span></td><td>Corporate restructuring</td><td>M&A, mergers approved by competent court/tribunal. Risk: NCLT doesn't review personal data nature.</td></tr>
+            <tr><td><span class="tag blue" style="display:inline-block">17(1)</span></td><td>Loan defaulter information</td><td>Financial information about defaulters of registered financial institutions, per applicable laws.</td></tr>
+            <tr><td><span class="tag red" style="display:inline-block">17(2)</span></td><td>National security/sovereignty</td><td>Broad power for Central Government to exempt State bodies' processing for sovereignty, security, public order.</td></tr>
+            <tr><td><span class="tag red" style="display:inline-block">17(2)</span></td><td>Research exemptions</td><td>Public interest research, archiving, statistical analysis — if not used to make decisions about individuals.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <strong>The gap vs GDPR:</strong> GDPR Article 23(2) requires laws restricting data rights to specify scope, purpose, categories of data, safeguards, and storage limits. DPDPA Section 17 lists exemptions broadly but without parallel requirements to define safeguards. Adding mandatory specification of safeguards when invoking exemptions would meaningfully implement the <em>Puttaswamy</em> proportionality test in statute.
+        </div>
+      </div>
+    </div>
+
+    <!-- DPDPA DPBI -->
+    <div class="article" id="dpdpa-dpbi">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">3.6</span> DPDPA — Part VI</div>
+        <h2 class="article-title">Institutional framework: DPBI, TDSAT, and appeals</h2>
+      </div>
+      <div class="prose">
+        <p>The DPDPA establishes the <strong>Data Protection Board of India (DPBI)</strong> as a digital-first, statutory adjudicatory body. It can impose penalties up to ₹250 crore and has civil court powers (summoning witnesses, demanding documents, issuing binding directions).</p>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-label">DPBI: First adjudicatory level</div><div class="timeline-text">Hears complaints from Data Principals, investigates breaches, oversees Consent Managers, accepts voluntary undertakings. Operates as a digital office — virtual hearings by default. Inquiries must be completed within 6 months (extendable by 3-month increments).</div></div>
+          <div class="timeline-item"><div class="timeline-label">TDSAT: Appeal within 60 days</div><div class="timeline-text">Telecom Disputes Settlement and Appellate Tribunal. Can confirm, modify, or set aside DPBI orders. Must dispose of cases within 6 months. Also operates as a digital office.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Supreme Court: Final appeal</div><div class="timeline-text">Further appeal from TDSAT under the TRAI Act, 1997. Civil courts have no jurisdiction over matters within DPBI/TDSAT's scope.</div></div>
+        </div>
+        <table class="tmt-table">
+          <thead><tr><th>Feature</th><th>India (DPBI)</th><th>EU (GDPR)</th></tr></thead>
+          <tbody>
+            <tr><td>Structure</td><td>Single central board</td><td>27+ national regulators + EDPB</td></tr>
+            <tr><td>Hearings</td><td>Digital-first, virtual default</td><td>Traditional, physical investigations</td></tr>
+            <tr><td>Appeals</td><td>TDSAT → Supreme Court</td><td>National courts → CJEU referral</td></tr>
+            <tr><td>Blocking power</td><td>Explicit — can recommend platform blocking (S.37)</td><td>No direct blocking power (but fines can be severe)</td></tr>
+            <tr><td>Independence</td><td>Government-appointed members</td><td>Independent national authorities per GDPR Art.52</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ════ DPDP RULES 2025 ════ -->
+    <div class="article" id="dpdp-rules">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">4</span> Digital Personal Data Protection Rules, 2025</div>
+        <h2 class="article-title">Operationalising the DPDPA</h2>
+        <div class="article-meta">
+          <span class="article-meta-item">Notified · November 13, 2025</span>
+          <span class="article-meta-item">Staggered 18-month implementation</span>
+        </div>
+      </div>
+      <div class="prose">
+        <p>The DPDP Rules operationalise the DPDPA 2023 using a staggered, three-stage implementation approach over 18 months.</p>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-label">Stage 1 — Immediate (Nov 14, 2025)</div><div class="timeline-text">Rules establishing and governing the Data Protection Board of India (DPB) and appointing its members came into force immediately.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Stage 2 — 12 months (Nov 2026)</div><div class="timeline-text">Rules for registration and functioning of Consent Managers — allowing time for infrastructure development.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Stage 3 — 18 months (May 2027)</div><div class="timeline-text">Full compliance requirements for Data Fiduciaries: privacy notices, consent, data security, children's data, retention/deletion policies, and cross-border transfers (except to restricted countries).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DPDP RULES NOTICE -->
+    <div class="article" id="dpdp-rules-notice">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">4.1</span> DPDP Rules — Rules 3–5</div>
+        <h2 class="article-title">Notices, consent managers, and government processing</h2>
+      </div>
+      <div class="prose">
+        <p>Rule 3 elaborates the mandatory contents of a consent notice. It must be standalone (not buried in other documents), clearly state what data is collected and for what purpose, and give the data principal a link/method to withdraw consent, exercise other rights, and lodge a complaint with the DPB.</p>
+        <p>Rule 4 governs <strong>Consent Managers</strong> — entities registered by the DPB to operate interoperable platforms for managing, reviewing, and withdrawing consent. Consent Managers must maintain logs for at least 7 years, comply with security standards, and cannot transfer their obligations without DPB approval.</p>
+        <div class="plain-card">
+          <div class="plain-card-label">Government processing (Rule 5 r/w Schedule II)</div>
+          <p>When the State processes data to issue subsidies, benefits, licences, or permits (Section 7(b)), it must follow standards on purpose limitation, data minimisation, strict access control, and verifiable audit trails.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DPDP RULES BREACH -->
+    <div class="article" id="dpdp-rules-breach">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">4.2</span> DPDP Rules — Rules 6–8</div>
+        <h2 class="article-title">Security safeguards, breach notification, and data erasure</h2>
+      </div>
+      <div class="prose">
+        <p>Rule 6 prescribes minimum security controls: encryption/masking/tokenization, access controls, logging and monitoring, backup and continuity measures, one-year mandatory log retention, and contractually mandated security clauses for Data Processors.</p>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">Breach Notification Timeline (Rule 7)</div><div class="section-divider-line"></div></div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-label">T0: Become aware of breach</div><div class="timeline-text">All timelines run from the moment of awareness — not from when the breach actually occurred.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Without delay: Notify Data Principals</div><div class="timeline-text">Plain-language description of the breach, likely consequences, mitigation measures taken, safety steps the principal can take, and a business contact for queries.</div></div>
+          <div class="timeline-item"><div class="timeline-label">Without delay: Initial notification to DPB</div><div class="timeline-text">Describe the nature, extent, timing, and location of the breach, plus likely impact.</div></div>
+          <div class="timeline-item"><div class="timeline-label">T0 + 72 hours: Detailed follow-up to DPB</div><div class="timeline-text">Comprehensive report: updated description, broad facts, mitigation measures, findings on the cause of breach, remedial steps to prevent recurrence, and report on principal notifications sent.</div></div>
+        </div>
+        <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">Erasure (Rule 8 r/w Schedule III)</div><div class="section-divider-line"></div></div>
+        <p>Erasure is mandatory when: (1) the Data Principal withdraws consent or <strong>does not approach the fiduciary for the stated purpose within the sector-specific time in Schedule III</strong>, or (2) does not exercise rights within that period. A 48-hour pre-erasure alert must be sent to the principal. Minimum retention of personal data, traffic data, and processing logs is one year post-processing.</p>
+      </div>
+    </div>
+
+    <!-- DPDP RULES CHILDREN -->
+    <div class="article" id="dpdp-rules-children">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">4.3</span> DPDP Rules — Rules 10–12</div>
+        <h2 class="article-title">Children's data and vulnerable groups</h2>
+      </div>
+      <div class="prose">
+        <p>Before processing a child's data, the fiduciary must verify that the person giving consent is an adult parent/guardian. Acceptable verification methods: (1) identity/age details already held by the fiduciary; (2) details voluntarily provided; (3) a virtual token from an authorised entity mapped to the parent's identity.</p>
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">📚</div><h4>Exempt: Education & Healthcare</h4><p>Educational and allied services, and healthcare and allied services, are exempted classes of fiduciaries under Schedule IV.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🛡️</div><h4>Exempt purposes</h4><p>Safety-related processing and verifying age/identity (including parental consent) are exempted purposes.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">♿</div><h4>Persons with disabilities</h4><p>Lawful guardians appointed by court, designated authority, or local level committee act as Data Principals.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DPDP RULES SDF -->
+    <div class="article" id="dpdp-rules-sdf">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">4.4</span> DPDP Rules — Rule 13</div>
+        <h2 class="article-title">Additional obligations of Significant Data Fiduciaries</h2>
+      </div>
+      <div class="prose">
+        <div class="rule-grid">
+          <div class="rule-card"><div class="rule-card-icon">📊</div><h4>Annual DPIAs</h4><p>Data Protection Impact Assessments — evaluate potential harm and outline risk mitigation for high-risk processing.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🔍</div><h4>Annual Independent Audits</h4><p>External auditors assess DPDPA compliance and identify gaps. Significant observations submitted to the DPB.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">🤖</div><h4>Algorithm Verification</h4><p>Must verify that algorithmic or technical tools do not pose undue risk to Data Principals.</p></div>
+          <div class="rule-card"><div class="rule-card-icon">📋</div><h4>Government-Data Compliance</h4><p>Must comply with any Central Government restrictions and conditions on processing/transfer of specific data categories.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="article" id="dpdp-rules-checklist">
+      <div class="article-header">
+        <div class="article-kicker"><span class="article-number">4.5</span> DPDP Compliance Checklist</div>
+        <h2 class="article-title">Practical implementation guide</h2>
+        <div class="article-meta">
+          <span class="article-meta-item">Based on DPDPA 2023 + Rules 2025</span>
+        </div>
+      </div>
+      <div class="prose">
+        <div class="checklist-group">
+          <div class="checklist-group-title">🗂 Data Governance Basics</div>
+          <ul class="checklist">
+            <li><span class="check-box"></span>Catalogue all personal data categories collected (Sec. 2(t))</li>
+            <li><span class="check-box"></span>Identify processing of children's data (Sec. 9; Rule 10)</li>
+            <li><span class="check-box"></span>Flag high-risk datasets that may trigger SDF designation</li>
+            <li><span class="check-box"></span>Document purposes for each processing activity (Sec. 4)</li>
+            <li><span class="check-box"></span>Ensure processing is purpose-limited and data-minimised (Sec. 6; Rule 8)</li>
+            <li><span class="check-box"></span>Verify consent obtained where required, or confirm legitimate use ground (Sec. 6–7)</li>
+            <li><span class="check-box"></span>Implement automated erasure when purpose is no longer served (Rule 8, Schedule III)</li>
+          </ul>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">📋 Consent and Notices</div>
+          <ul class="checklist">
+            <li><span class="check-box"></span>Consent must be: free, informed, specific, unambiguous, opt-in (Sec. 6(1))</li>
+            <li><span class="check-box"></span>Notice must be standalone — not bundled with other terms (Rule 3)</li>
+            <li><span class="check-box"></span>Notice includes: purpose, processing description, withdrawal method, rights, grievance contacts</li>
+            <li><span class="check-box"></span>Notices available in all languages in which the service is offered</li>
+            <li><span class="check-box"></span>Withdrawal as easy as giving consent (Rule 3(4)); integrate Consent Manager option</li>
+          </ul>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">🔐 Security Safeguards</div>
+          <ul class="checklist">
+            <li><span class="check-box"></span>Implement: encryption/masking, access controls, role-based permissions, logging and monitoring (Rule 6)</li>
+            <li><span class="check-box"></span>Maintain one-year mandatory log retention (Rule 6)</li>
+            <li><span class="check-box"></span>Establish internal breach detection SOP</li>
+            <li><span class="check-box"></span>Two-step breach notification: immediate preliminary notice (principals + DPB), then 72-hour detailed report (Rule 7)</li>
+            <li><span class="check-box"></span>Insert breach-notification and security clauses in all Data Processor contracts</li>
+          </ul>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">👤 Data Principal Rights</div>
+          <ul class="checklist">
+            <li><span class="check-box"></span>Provide mechanisms for access, correction, and erasure (Sec. 11–12)</li>
+            <li><span class="check-box"></span>Publish grievance contact details on website/app (Rule 14)</li>
+            <li><span class="check-box"></span>Respond to grievances within ≤ 90 days (Rule 14(1))</li>
+            <li><span class="check-box"></span>Set up identity verification flow for rights requests</li>
+            <li><span class="check-box"></span>Build special parental consent flows for children's data (Rule 10)</li>
+          </ul>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">⚠️ Significant Data Fiduciaries (if designated)</div>
+          <ul class="checklist">
+            <li><span class="check-box"></span>Appoint a Data Protection Officer (DPO) based in India (Sec. 10(3))</li>
+            <li><span class="check-box"></span>Conduct annual DPIAs for high-risk processing (Sec. 10(2)(d))</li>
+            <li><span class="check-box"></span>Conduct annual independent audits (Sec. 10(2)(e))</li>
+            <li><span class="check-box"></span>Verify algorithmic tools for risk to Data Principals (Rule 13)</li>
+            <li><span class="check-box"></span>Submit significant DPIA/audit observations to the DPB</li>
+          </ul>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">🌐 Cross-Border Transfers</div>
+          <ul class="checklist">
+            <li><span class="check-box"></span>Monitor Central Government notifications for restricted jurisdictions (Sec. 16)</li>
+            <li><span class="check-box"></span>Include purpose limitation, security, onward-transfer restrictions, and deletion obligations in vendor contracts</li>
+            <li><span class="check-box"></span>Maintain updated list of allowed/blocked transfer destinations</li>
+          </ul>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">🛠 Product and Engineering</div>
+          <ul class="checklist">
+            <li><span class="check-box"></span>Privacy-by-design reviews for new features: data minimisation, purpose limitation, retention configs</li>
+            <li><span class="check-box"></span>Embed "withdraw consent" links/buttons in product UI</li>
+            <li><span class="check-box"></span>Review children's data flows for tracking/targeting ban (Sec. 9(3))</li>
+            <li><span class="check-box"></span>Maintain logs of consent, withdrawals, rights requests, and breach events (accessible for DPB audits)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</div><!-- end layout -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-col-title">Everything TMT</div>
+      <p>A living, plain-English resource on India's Technology, Media, and Telecommunications legal ecosystem. Built by a law student, for everyone.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Contents</div>
+      <a href="#it-act">IT Act, 2000</a>
+      <a href="#it-rules">IT Rules, 2021</a>
+      <a href="#dpdpa">DPDP Act, 2023</a>
+      <a href="#dpdp-rules">DPDP Rules, 2025</a>
+      <a href="#about">About & Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Disclaimer</div>
+      <p>This website is for educational purposes only and does not constitute legal advice. Always consult a qualified legal professional for advice specific to your situation. Views expressed are the author's own.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Siddharth Aiyar · Everything TMT · <a href="mailto:siddharthaiyar9@gmail.com" style="color:#6a6560;text-decoration:none;">siddharthaiyar9@gmail.com</a></p>
+    <p>Not legal advice · Educational use only</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const articles = document.querySelectorAll('.article');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.05 });
+articles.forEach(a => revealObserver.observe(a));
+
+// Active sidebar nav
+const navLinks = document.querySelectorAll('.sidebar nav a');
+const sectionEls = document.querySelectorAll('.article[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sectionEls.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
